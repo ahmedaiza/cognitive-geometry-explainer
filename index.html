@@ -85,10 +85,10 @@ footer a,.lede a{color:inherit}
    <tbody>
     <tr><td>Frames line up by rotation</td><td>Crossed pairs turn until one pair remains; each pair stays at 90°.</td><td>Orthogonal Procrustes alignment in SO(k) (§2.3, Sim 1B). As a mechanism the brain uses, an open gap.</td><td><span class="chip in">In the preprint</span></td></tr>
     <tr><td>Collapse to a point</td><td>One segment shrinks to a point, then the other shrinks to a dot.</td><td>Eq. 5 consolidation: effective dimension 8 → 1.0005. The axes converge in angle rather than shrinking in length.</td><td><span class="chip part">Partly</span></td></tr>
-    <tr><td>A 4th axis in 3D</td><td>A “false 4D hyperspace”: an extra axis a few degrees off the others.</td><td>Welch bound |cos θ| ≥ 1/3 for four axes in 3D, proved in Lean. The optimum, the tetrahedral (methane) shape at 70.5°, isn’t named.</td><td><span class="chip part">Partly</span></td></tr>
+    <tr><td>A 4th axis in 3D</td><td>A “false 4D hyperspace”: an extra axis a few degrees off the others.</td><td>Welch bound |cos θ| ≥ 1/3 for four axes in 3D, proved in Lean, with the tight tetrahedral (methane) optimum at 70.53° (and 6-axis icosahedral packing at 63.43°) named in §2 and Table 1.</td><td><span class="chip in">In the preprint</span></td></tr>
     <tr><td>Coordinates of a memory</td><td>(memory, memory address, place, time, emotions and their intensities)</td><td>Eq. 4: semantic identity, retrieval context, place, time, valence–arousal.</td><td><span class="chip in">In the preprint</span></td></tr>
-    <tr><td>A learned dot becomes one point one level up</td><td>“Visualizing the first structure as a point in a different 3D graph.”</td><td>Absent. The standard name is chunking (Miller, 1956; Chase &amp; Simon, 1973).</td><td><span class="chip no">Not yet</span></td></tr>
-    <tr><td>Mind as a rotating coordinate system</td><td>The frame rotates as thought moves between issues.</td><td>Churchland et al. (2012) cited for low-dimensional manifolds only. Rotational dynamics and Libby &amp; Buschman (2021) not cited.</td><td><span class="chip part">Partly</span></td></tr>
+    <tr><td>A learned dot becomes one point one level up</td><td>“Visualizing the first structure as a point in a different 3D graph.”</td><td>Consolidated prototype named a chunk in §2.3 (Miller, 1956; Chase &amp; Simon, 1973; Graybiel, 1998); recursive re-embedding one level up remains an unmodeled open gap (§2.3, §8).</td><td><span class="chip part">Partly</span></td></tr>
+    <tr><td>Mind as a rotating coordinate system</td><td>The frame rotates as thought moves between issues.</td><td>§2.3 cites motor-cortex rotational dynamics (Churchland et al., 2012) and interference-reducing orthogonalization in auditory cortex (Libby &amp; Buschman, 2021), separating orthogonalizing rotations from unconfirmed cross-frame alignment (Table 7 C2, open gap).</td><td><span class="chip part">Partly</span></td></tr>
     <tr><td>Three dimensions are enough</td><td>“Our universe has only 3 dimensions.”</td><td>Effective neural dimensions of about 10 to 1,000+; skew between axes comes from projecting them into 3D.</td><td><span class="chip fix">Corrected</span></td></tr>
    </tbody>
   </table>
@@ -137,7 +137,7 @@ footer a,.lede a{color:inherit}
     <div class="figs"><div class="fig"><span>Dimensions</span><b id="cD">10</b></div><div class="fig"><span>Pairs within 8.6° of 90°</span><b class="acc" id="cShare">34%</b></div></div></div>
   </div>
   <div class="ctl"><div><label for="sC">Effective dimensions</label><input id="sC" type="range" min="0" max="6" step="1" value="1"></div></div>
-  <p class="status">The note imagined a 4th axis “a few degrees away” from the others. It can’t be 90° from all three, and the best it can do is 70.5°, reached when four axes point like the bonds of methane (whose 109.5° bond angle is the same pair of lines measured from the other side). The preprint proves the bound behind this, |cos θ| ≥ 1/3 (Welch, 1974), in Lean, but doesn’t name the tetrahedral optimum or the note. On the right, the share of random axis pairs near 90° is computed exactly. It matches the preprint’s Table 1: crowded at 10–50 dimensions, roomy at 500+.</p>
+  <p class="status">The note imagined a 4th axis “a few degrees away” from the others. It can’t be 90° from all three, and the best it can do is 70.53°, reached when four axes point like the bonds of methane (whose 109.47° bond angle is the same pair of lines measured from the other side). The preprint proves the bound behind this, |cos θ| ≥ 1/3 (Welch, 1974), in Lean, and §2 and Table 1 name both this tetrahedral optimum and the 6-axis icosahedral packing at 63.43° (Conway, Hardin, &amp; Sloane, 1996); the content mapping to the 2016 note sits in Supporting Information File S3. On the right, the share of random axis pairs near 90° is computed exactly. It matches the preprint’s Table 1: crowded at 10–50 dimensions, roomy at 500+.</p>
  </div>
 </section>
 
@@ -147,11 +147,11 @@ footer a,.lede a{color:inherit}
   <div class="vs">
    <div class="side"><h3>The 2016 note</h3><canvas id="d1" role="img" aria-label="A learned dot moving into a larger 3D graph alongside other dots."></canvas>
     <div class="figs"><div class="fig"><span>Level</span><b id="dLvl">1</b></div></div></div>
-   <div class="side"><h3>Standard name: chunking (not in the preprint)</h3><canvas id="d2" role="img" aria-label="Nine items merging into three chunks, then into one chunk, drawn as a tree."></canvas>
+   <div class="side"><h3>Standard name: chunking (named in §2.3; recursion open gap)</h3><canvas id="d2" role="img" aria-label="Nine items merging into three chunks, then into one chunk, drawn as a tree."></canvas>
     <div class="figs"><div class="fig"><span>Units to hold in mind</span><b class="acc" id="dUnits">9</b></div></div></div>
   </div>
   <div class="ctl"><div><label for="sD">Practice</label><input id="sD" type="range" min="0" max="100" value="40"></div></div>
-  <p class="status">The note’s recursion, where a finished structure becomes a single point in a bigger graph, is what memory research calls chunking: a learned pattern is held as one unit, and units combine into larger units (Miller, 1956). Chess masters recall whole board positions as a few familiar configurations (Chase &amp; Simon, 1973). The preprint has no counterpart; it would fit beside Eq. 5, since consolidation produces exactly such units.</p>
+  <p class="status">The note’s recursion, where a finished structure becomes a single point in a bigger graph, is what memory research calls chunking: a learned pattern is held as one unit, and units combine into larger units (Miller, 1956; Graybiel, 1998). Chess masters recall whole board positions as a few familiar configurations (Chase &amp; Simon, 1973). Section 2.3 of the preprint now names the consolidated Eq. 5 prototype a chunk, while leaving the recursive step—re-embedding a converged chunk as one coordinate in a higher-level space—as an explicit open gap.</p>
  </div>
 </section>
 
@@ -165,7 +165,7 @@ footer a,.lede a{color:inherit}
     <div class="figs"><div class="fig"><span>Overlap with new input</span><b class="acc" id="eOv">0.81</b></div></div></div>
   </div>
   <div class="ctl"><div><label for="sE">Time</label><input id="sE" type="range" min="0" max="100" value="40"></div></div>
-  <p class="status">The note ends by asking whether the mind is “basically a rotating coordinate system”. Population activity does rotate: monkey motor cortex shows rotational dynamics during reaching (Churchland et al., 2012), and mouse auditory cortex rotates the code for a remembered sound into a direction orthogonal to incoming sound, so new input doesn’t overwrite the memory (Libby &amp; Buschman, 2021). That rotation pulls codes apart, so it supports the preprint’s pattern-separation regime more than frame alignment. The preprint cites Churchland only for low-dimensional manifolds and doesn’t cite Libby &amp; Buschman.</p>
+  <p class="status">The note ends by asking whether the mind is “basically a rotating coordinate system”. Population activity does rotate: monkey motor cortex shows rotational dynamics during reaching (Churchland et al., 2012), and mouse auditory cortex rotates the code for a remembered sound into a direction orthogonal to incoming sound, so new input doesn’t overwrite the memory (Libby &amp; Buschman, 2021). That rotation pulls codes apart, so it supports the preprint’s pattern-separation regime more than frame alignment. Section 2.3 now cites both studies, and Table 7 (prediction C2) sets the Libby &amp; Buschman orthogonalizing rotation against the cross-frame alignment the preprint predicts, which is still an open gap.</p>
  </div>
 </section>
 
@@ -181,8 +181,8 @@ footer a,.lede a{color:inherit}
   </div>
   <p class="status">Left, the note’s coordinate list; right, the preprint’s Eq. 4, a block-by-block coordinate tuple. The note’s extra idea that one place can hold many memories at different times matches the preprint’s many-to-one spatiotemporal remapping.</p>
   <footer>
-   <p>Preprint: Classical neural state-space geometry, high-dimensional schema reconstruction, and the physics–cognition boundary in anomalous experience reports. <a href="https://doi.org/10.5281/zenodo.25262826">doi:10.5281/zenodo.25262826</a>.</p>
-   <p>Other sources: Chase &amp; Simon (1973) Cognitive Psychology 4, 55–81; Churchland et al. (2012) Nature 487, 51–56; Libby &amp; Buschman (2021) Nature Neuroscience 24, 715–726, doi:10.1038/s41593-021-00821-9; Miller (1956) Psychological Review 63, 81–97; Welch (1974) IEEE Transactions on Information Theory 20, 397–399.</p>
+   <p>Preprint (v1.1.0, manuscript v2.3.0): Classical neural state-space geometry, high-dimensional schema reconstruction, and the physics–cognition boundary in anomalous experience reports. <a href="https://doi.org/10.5281/zenodo.25309376">doi:10.5281/zenodo.25309376</a> (all versions: <a href="https://doi.org/10.5281/zenodo.25262825">doi:10.5281/zenodo.25262825</a>).</p>
+   <p>Other sources: Chase &amp; Simon (1973) Cognitive Psychology 4, 55–81; Churchland et al. (2012) Nature 487, 51–56; Conway, Hardin, &amp; Sloane (1996) Experimental Mathematics 5, 139–159; Graybiel (1998) Neurobiology of Learning and Memory 70, 119–136; Libby &amp; Buschman (2021) Nature Neuroscience 24, 715–726, doi:10.1038/s41593-021-00821-9; Miller (1956) Psychological Review 63, 81–97; Welch (1974) IEEE Transactions on Information Theory 20, 397–399.</p>
   </footer>
  </div>
 </section>
