@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From sketch to model</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="From sketch to model">
+<meta property="og:description" content="A 2016 sketch of thinking as crossed perpendicular lines, compared idea by idea with the 2026 cognitive-geometry preprint: what it got right, what the preprint formalised, and what is still missing.">
+<meta property="og:url" content="https://ahmedaiza.github.io/cognitive-geometry-explainer/">
+<link rel="canonical" href="https://ahmedaiza.github.io/cognitive-geometry-explainer/">
+<meta name="description" content="A 2016 sketch of thinking as crossed perpendicular lines, compared idea by idea with the 2026 cognitive-geometry preprint: what it got right, what the preprint formalised, and what is still missing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#10141a,#e9edf2);--mut:light-dark(#5b6370,#9aa3ad);
+--grid:light-dark(rgba(10,92,255,.08),rgba(140,170,255,.07));--line:light-dark(#d9dee6,#29303a);
+--acc:light-dark(#e6261f,#ff5a4f);--blue:light-dark(#0a5cff,#143c96);
+--c1:light-dark(#0a5cff,#6d9bff);--c2:light-dark(#00a05a,#2fd08a);--c3:light-dark(#e09a00,#ffc23d);
+--in:light-dark(#0a5cff,#6d9bff);--part:light-dark(#b87800,#ffc23d);--no:light-dark(#e6261f,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.paper{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.alt{border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:800;margin:0 0 14px;max-width:24ch}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.1;font-weight:800;margin:0 0 8px;max-width:34ch}
+p{margin:0 0 12px}
+.lede{font-size:17px;max-width:70ch}
+.mut{color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+th{text-align:start;font-size:13px;color:var(--mut);font-weight:400;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 10px 10px 0}
+td:first-child{font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;border:2px solid currentColor;white-space:nowrap}
+.chip.in{color:var(--in)}.chip.part{color:var(--part)}.chip.no{color:var(--no)}.chip.fix{color:var(--ink)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:16px}
+@media(max-width:680px){.vs{grid-template-columns:minmax(0,1fr)}}
+.side h3{font-size:15px;font-weight:600;margin:0 0 6px;color:var(--mut)}
+canvas{display:block;width:100%;max-width:460px;aspect-ratio:1;margin-inline:auto}
+.figs{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:2px solid var(--ink);padding-top:10px;margin-top:6px}
+.fig span{display:block;font-size:13px;color:var(--mut)}
+.fig b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.acc{color:var(--acc)}
+.cap{font-size:15px;margin-top:10px;max-width:56ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-top:18px;max-width:760px}
+.ctl>div{flex:1 1 260px}
+label{display:block;font-size:13px;color:var(--mut)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--acc)}
+button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.status{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;max-width:80ch}
+.map{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 16px;margin-top:18px;align-items:center;max-width:860px}
+.map div{padding:10px 12px;border:2px solid var(--line);border-radius:8px}
+.map .r{border-color:var(--c1)}
+.map i{font-style:normal;color:var(--mut);text-align:center}
+footer{font-size:13px;color:var(--mut)}
+footer a,.lede a{color:inherit}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-weight:400;font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band paper">
+ <div class="wrap">
+  <h1>What a 2016 sketch got right about the geometry of thought</h1>
+  <p class="lede">An anonymous, unpublished note from July 2016 pictured learning as several crossed pairs of perpendicular lines turning into one, then shrinking to a dot. Ten years later, the cognitive-geometry preprint formalised much of it. Below, each idea from the note sits beside its formal version, with one slider driving both pictures.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Idea</th><th>The 2016 note</th><th>The 2026 preprint</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>Frames line up by rotation</td><td>Crossed pairs turn until one pair remains; each pair stays at 90°.</td><td>Orthogonal Procrustes alignment in SO(k) (§2.3, Sim 1B). As a mechanism the brain uses, an open gap.</td><td><span class="chip in">In the preprint</span></td></tr>
+    <tr><td>Collapse to a point</td><td>One segment shrinks to a point, then the other shrinks to a dot.</td><td>Eq. 5 consolidation: effective dimension 8 → 1.0005. The axes converge in angle rather than shrinking in length.</td><td><span class="chip part">Partly</span></td></tr>
+    <tr><td>A 4th axis in 3D</td><td>A “false 4D hyperspace”: an extra axis a few degrees off the others.</td><td>Welch bound |cos θ| ≥ 1/3 for four axes in 3D, proved in Lean. The optimum, the tetrahedral (methane) shape at 70.5°, isn’t named.</td><td><span class="chip part">Partly</span></td></tr>
+    <tr><td>Coordinates of a memory</td><td>(memory, memory address, place, time, emotions and their intensities)</td><td>Eq. 4: semantic identity, retrieval context, place, time, valence–arousal.</td><td><span class="chip in">In the preprint</span></td></tr>
+    <tr><td>A learned dot becomes one point one level up</td><td>“Visualizing the first structure as a point in a different 3D graph.”</td><td>Absent. The standard name is chunking (Miller, 1956; Chase &amp; Simon, 1973).</td><td><span class="chip no">Not yet</span></td></tr>
+    <tr><td>Mind as a rotating coordinate system</td><td>The frame rotates as thought moves between issues.</td><td>Churchland et al. (2012) cited for low-dimensional manifolds only. Rotational dynamics and Libby &amp; Buschman (2021) not cited.</td><td><span class="chip part">Partly</span></td></tr>
+    <tr><td>Three dimensions are enough</td><td>“Our universe has only 3 dimensions.”</td><td>Effective neural dimensions of about 10 to 1,000+; skew between axes comes from projecting them into 3D.</td><td><span class="chip fix">Corrected</span></td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Lining up: the angle that shrinks is between frames, never inside one</h2>
+  <div class="vs">
+   <div class="side"><h3>The 2016 note</h3><canvas id="a1" role="img" aria-label="Three perpendicular crosses rotating into one cross."></canvas>
+    <div class="figs"><div class="fig"><span>Inside each cross</span><b>90°</b></div><div class="fig"><span>Between crosses</span><b class="acc" id="aGap">20.0°</b></div></div></div>
+   <div class="side"><h3>The 2026 preprint: Procrustes alignment</h3><canvas id="a2" role="img" aria-label="A noisy two-axis frame B rotating onto a fixed frame A."></canvas>
+    <div class="figs"><div class="fig"><span>Inside frame B</span><b>90°</b></div><div class="fig"><span>Overlap of B with A (cos φ)</span><b class="acc" id="aOv">0.89</b></div></div></div>
+  </div>
+  <div class="ctl"><div><label for="sA">Alignment</label><input id="sA" type="range" min="0" max="100" value="33"></div></div>
+  <p class="status">The note’s rigid turning is what the preprint calls orthogonal Procrustes alignment: a rotation, learned here from noisy samples, that lays one frame on another. Rotations never change the angles inside a frame. In Simulation 1B a rotation learned from noisy training data aligned held-out data at overlap ≥ 0.992, against no more than about 0.32 for random rotations. Whether the brain itself aligns concepts this way is listed as an open gap.</p>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap">
+  <h2>Collapsing: the note shrinks lengths, the preprint closes angles</h2>
+  <div class="vs">
+   <div class="side"><h3>The 2016 note</h3><canvas id="b1" role="img" aria-label="A cross whose vertical segment shrinks to a point, then whose horizontal segment shrinks to a dot."></canvas>
+    <div class="figs"><div class="fig"><span>Dimensions left</span><b id="bDim">2</b></div></div></div>
+   <div class="side"><h3>The 2026 preprint: Eq. 5, run live in 64 dimensions</h3><canvas id="b2" role="img" aria-label="Eight unit vectors converging on a prototype, with a chart of effective dimension falling."></canvas>
+    <div class="figs"><div class="fig"><span>Step</span><b id="bStep">5</b></div><div class="fig"><span>Effective dimensions</span><b class="acc" id="bDeff">1.7</b></div><div class="fig"><span>Mean angle between axes</span><b id="bAng">45°</b></div></div></div>
+  </div>
+  <div class="ctl">
+   <div><label for="sB">Step</label><input id="sB" type="range" min="0" max="20" step="1" value="5"></div>
+   <div style="flex:0 1 auto"><span class="mut" style="display:block;font-size:13px">Regime</span><button id="mCon" type="button" aria-pressed="true">Consolidate</button> <button id="mSep" type="button" aria-pressed="false">Separate</button></div>
+  </div>
+  <p class="status">Both versions end with fewer dimensions, but by different moves. In the note the corners stay square until a segment runs out of length. In Eq. 5 eight perpendicular axes drift toward one prototype, so their angles close: the mean angle falls from 90° to about 1°. The fan shows each axis’s true angle to the prototype; which side it sits on is only for display. Pattern separation, the reverse regime that pushes similar memories apart, has no counterpart in the note. Numbers differ slightly from the preprint because the prototype here is drawn at random.</p>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Packing: the “false 4D hyperspace” is the methane shape</h2>
+  <div class="vs">
+   <div class="side"><h3>The 2016 note</h3><canvas id="c1" role="img" aria-label="Four axes through one point in 3D, spread in the tetrahedral methane arrangement, slowly rotating."></canvas>
+    <div class="figs"><div class="fig"><span>Four axes in 3D: widest possible spread</span><b class="acc">70.5°</b></div></div></div>
+   <div class="side"><h3>The 2026 preprint: angles between random axes</h3><canvas id="c2" role="img" aria-label="Distribution of the angle between two random axes in a chosen number of dimensions, with the band near 90 degrees shaded."></canvas>
+    <div class="figs"><div class="fig"><span>Dimensions</span><b id="cD">10</b></div><div class="fig"><span>Pairs within 8.6° of 90°</span><b class="acc" id="cShare">34%</b></div></div></div>
+  </div>
+  <div class="ctl"><div><label for="sC">Effective dimensions</label><input id="sC" type="range" min="0" max="6" step="1" value="1"></div></div>
+  <p class="status">The note imagined a 4th axis “a few degrees away” from the others. It can’t be 90° from all three, and the best it can do is 70.5°, reached when four axes point like the bonds of methane (whose 109.5° bond angle is the same pair of lines measured from the other side). The preprint proves the bound behind this, |cos θ| ≥ 1/3 (Welch, 1974), in Lean, but doesn’t name the tetrahedral optimum or the note. On the right, the share of random axis pairs near 90° is computed exactly. It matches the preprint’s Table 1: crowded at 10–50 dimensions, roomy at 500+.</p>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap">
+  <h2>One level up: the learned dot is a chunk</h2>
+  <div class="vs">
+   <div class="side"><h3>The 2016 note</h3><canvas id="d1" role="img" aria-label="A learned dot moving into a larger 3D graph alongside other dots."></canvas>
+    <div class="figs"><div class="fig"><span>Level</span><b id="dLvl">1</b></div></div></div>
+   <div class="side"><h3>Standard name: chunking (not in the preprint)</h3><canvas id="d2" role="img" aria-label="Nine items merging into three chunks, then into one chunk, drawn as a tree."></canvas>
+    <div class="figs"><div class="fig"><span>Units to hold in mind</span><b class="acc" id="dUnits">9</b></div></div></div>
+  </div>
+  <div class="ctl"><div><label for="sD">Practice</label><input id="sD" type="range" min="0" max="100" value="40"></div></div>
+  <p class="status">The note’s recursion, where a finished structure becomes a single point in a bigger graph, is what memory research calls chunking: a learned pattern is held as one unit, and units combine into larger units (Miller, 1956). Chess masters recall whole board positions as a few familiar configurations (Chase &amp; Simon, 1973). The preprint has no counterpart; it would fit beside Eq. 5, since consolidation produces exactly such units.</p>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Rotation in real brains: yes, but it separates rather than aligns</h2>
+  <div class="vs">
+   <div class="side"><h3>The 2016 note</h3><canvas id="e1" role="img" aria-label="A coordinate frame rotating from one issue's axes toward another's."></canvas>
+    <div class="figs"><div class="fig"><span>Frame turned</span><b id="eTurn">20°</b></div></div></div>
+   <div class="side"><h3>Libby &amp; Buschman (2021), mouse auditory cortex</h3><canvas id="e2" role="img" aria-label="A memory representation rotating away from the current sensory direction until orthogonal."></canvas>
+    <div class="figs"><div class="fig"><span>Overlap with new input</span><b class="acc" id="eOv">0.81</b></div></div></div>
+  </div>
+  <div class="ctl"><div><label for="sE">Time</label><input id="sE" type="range" min="0" max="100" value="40"></div></div>
+  <p class="status">The note ends by asking whether the mind is “basically a rotating coordinate system”. Population activity does rotate: monkey motor cortex shows rotational dynamics during reaching (Churchland et al., 2012), and mouse auditory cortex rotates the code for a remembered sound into a direction orthogonal to incoming sound, so new input doesn’t overwrite the memory (Libby &amp; Buschman, 2021). That rotation pulls codes apart, so it supports the preprint’s pattern-separation regime more than frame alignment. The preprint cites Churchland only for low-dimensional manifolds and doesn’t cite Libby &amp; Buschman.</p>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap">
+  <h2>Coordinates of a memory: nearly one to one</h2>
+  <div class="map">
+   <div>The memory or concept</div><i>→</i><div class="r">Semantic identity, c</div>
+   <div>Memory address</div><i>→</i><div class="r">Retrieval context, a</div>
+   <div>A location that brings it back</div><i>→</i><div class="r">Spatial location, r</div>
+   <div>A point in time that brings it back</div><i>→</i><div class="r">Temporal context, t</div>
+   <div>Emotions and their intensities</div><i>→</i><div class="r">Valence and arousal, e</div>
+  </div>
+  <p class="status">Left, the note’s coordinate list; right, the preprint’s Eq. 4, a block-by-block coordinate tuple. The note’s extra idea that one place can hold many memories at different times matches the preprint’s many-to-one spatiotemporal remapping.</p>
+  <footer>
+   <p>Preprint: Classical neural state-space geometry, high-dimensional schema reconstruction, and the physics–cognition boundary in anomalous experience reports. <a href="https://doi.org/10.5281/zenodo.25262826">doi:10.5281/zenodo.25262826</a>.</p>
+   <p>Other sources: Chase &amp; Simon (1973) Cognitive Psychology 4, 55–81; Churchland et al. (2012) Nature 487, 51–56; Libby &amp; Buschman (2021) Nature Neuroscience 24, 715–726, doi:10.1038/s41593-021-00821-9; Miller (1956) Psychological Review 63, 81–97; Welch (1974) IEEE Transactions on Information Theory 20, 397–399.</p>
+  </footer>
+ </div>
+</section>
+
+<div id="pal" hidden><i data-k="ink" style="color:var(--ink)"></i><i data-k="mut" style="color:var(--mut)"></i><i data-k="bg" style="color:var(--bg)"></i><i data-k="acc" style="color:var(--acc)"></i><i data-k="line" style="color:var(--line)"></i><i data-k="c1" style="color:var(--c1)"></i><i data-k="c2" style="color:var(--c2)"></i><i data-k="c3" style="color:var(--c3)"></i></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pal = $('pal');
+const col = k => getComputedStyle(pal.querySelector('[data-k="' + k + '"]')).color;
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = t => t < .5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const RAD = Math.PI / 180;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT = '600 14px Figtree, system-ui, sans-serif';
+
+function fit(cv) {
+  const d = devicePixelRatio || 1, w = cv.clientWidth, px = Math.round(w * d);
+  if (cv.width !== px) { cv.width = px; cv.height = px; }
+  const c = cv.getContext('2d');
+  c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, w);
+  c.font = FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineCap = 'round'; c.setLineDash([]);
+  return [c, w];
+}
+function seg(c, x, y, ang, L, color, lw, ends) {
+  const dx = Math.cos(ang) * L, dy = -Math.sin(ang) * L;
+  c.strokeStyle = color; c.lineWidth = lw;
+  c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke();
+  if (ends !== false && L > 2) { c.fillStyle = color; for (const s of [-1, 1]) { c.beginPath(); c.arc(x + s * dx, y + s * dy, lw + 1.2, 0, 7); c.fill(); } }
+}
+function label(c, txt, x, y, color, bg) {
+  c.lineWidth = 5; c.strokeStyle = bg; c.lineJoin = 'round'; c.strokeText(txt, x, y);
+  c.fillStyle = color; c.fillText(txt, x, y);
+}
+function ray(c, x, y, ang, L, color, lw) {
+  const x1 = x + Math.cos(ang) * L, y1 = y - Math.sin(ang) * L;
+  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = lw;
+  c.beginPath(); c.moveTo(x, y); c.lineTo(x1, y1); c.stroke();
+  c.beginPath(); c.moveTo(x1, y1);
+  c.lineTo(x1 - 10 * Math.cos(ang - .42), y1 + 10 * Math.sin(ang - .42));
+  c.lineTo(x1 - 10 * Math.cos(ang + .42), y1 + 10 * Math.sin(ang + .42)); c.fill();
+}
+function square(c, x, y, a, s, color) {
+  const u = [Math.cos(a), -Math.sin(a)], v = [Math.cos(a + Math.PI / 2), -Math.sin(a + Math.PI / 2)];
+  c.strokeStyle = color; c.lineWidth = 1.8;
+  c.beginPath(); c.moveTo(x + s * u[0], y + s * u[1]); c.lineTo(x + s * (u[0] + v[0]), y + s * (u[1] + v[1])); c.lineTo(x + s * v[0], y + s * v[1]); c.stroke();
+}
+function arcLabel(c, x, y, r, a0, a1, txt, color, bg) {
+  c.strokeStyle = color; c.lineWidth = 3;
+  c.beginPath(); c.arc(x, y, r, -Math.max(a0, a1), -Math.min(a0, a1)); c.stroke();
+  const am = (a0 + a1) / 2;
+  label(c, txt, x + Math.cos(am) * (r + 26), y - Math.sin(am) * (r + 26), color, bg);
+}
+function rng(seed) {
+  let a = seed >>> 0;
+  const u = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  return { u, g: () => Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u()) };
+}
+const R0 = rng(2026);
+
+/* ---- A: lining up ---- */
+const sA = $('sA');
+const PTS = Array.from({ length: 70 }, (_, i) => { const s = R0.u() * 2 - 1, n = [R0.g() * .05, R0.g() * .05]; return i % 2 ? [s + n[0], n[1]] : [n[0], s + n[1]]; });
+function drawA() {
+  const t = sA.value / 100, ink = col('ink'), acc = col('acc'), bg = col('bg'), mut = col('mut');
+  const cs = ['c1', 'c2', 'c3'].map(col);
+  let [c, w] = fit($('a1')); let cx = w / 2, R = w * .40;
+  const gap = 30 * (1 - ease(t));
+  for (let k = 0; k < 3; k++) { const a = (k - 1) * gap * RAD; seg(c, cx, cx, a, R, cs[k], 3); seg(c, cx, cx, a + Math.PI / 2, R, cs[k], 3); }
+  square(c, cx, cx, -gap * RAD, 15, ink);
+  if (gap > .3) arcLabel(c, cx, cx, R * .62, -gap * RAD, 0, gap.toFixed(1) + '°', acc, bg);
+  $('aGap').textContent = gap.toFixed(1) + '°';
+  [c, w] = fit($('a2')); cx = w / 2; R = w * .40;
+  const phi = 45 * (1 - ease(t)), cp = Math.cos(phi * RAD), sp = Math.sin(phi * RAD);
+  c.setLineDash([6, 6]); seg(c, cx, cx, 0, R, mut, 2, false); seg(c, cx, cx, Math.PI / 2, R, mut, 2, false); c.setLineDash([]);
+  c.fillStyle = cs[0]; c.globalAlpha = .45;
+  for (const [x, y] of PTS) { const X = x * cp - y * sp, Y = x * sp + y * cp; c.beginPath(); c.arc(cx + X * R, cx - Y * R, 3, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+  seg(c, cx, cx, phi * RAD, R, cs[0], 3); seg(c, cx, cx, phi * RAD + Math.PI / 2, R, cs[0], 3);
+  square(c, cx, cx, phi * RAD, 15, ink);
+  label(c, 'A', cx + R + 4, cx + 16, mut, bg);
+  label(c, 'B', cx + Math.cos(phi * RAD) * (R + 18), cx - Math.sin(phi * RAD) * (R + 18), cs[0], bg);
+  if (phi > .3) arcLabel(c, cx, cx, R * .62, 0, phi * RAD, 'φ ' + phi.toFixed(1) + '°', acc, bg);
+  $('aOv').textContent = cp.toFixed(2);
+}
+
+/* ---- B: collapsing (Eq. 5 in R^64) ---- */
+const sB = $('sB'), D64 = 64, K8 = 8;
+const unit = v => { const m = Math.hypot(...v); return v.map(x => x / m); };
+const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+function stats(V, ref) {
+  const G = V.map(a => V.map(b => dot(a, b)));
+  let tr = 0, f2 = 0, ang = 0, n = 0;
+  for (let i = 0; i < K8; i++) { tr += G[i][i]; for (let j = 0; j < K8; j++) { f2 += G[i][j] ** 2; if (j > i) { ang += Math.acos(Math.max(-1, Math.min(1, G[i][j]))); n++; } } }
+  return { deff: tr * tr / f2, ang: ang / n / RAD, th: V.map(v => Math.acos(Math.max(-1, Math.min(1, dot(v, ref))))) };
+}
+function traj(mode) {
+  const r = rng(mode === 'con' ? 7 : 11), mu = unit(Array.from({ length: D64 }, r.g));
+  let V = mode === 'con'
+    ? Array.from({ length: K8 }, (_, k) => Array.from({ length: D64 }, (_, i) => i === k ? 1 : 0))
+    : Array.from({ length: K8 }, () => unit(mu.map(x => x + .06 * r.g())));
+  const out = [];
+  for (let s = 0; s <= 20; s++) {
+    out.push(stats(V, mu));
+    if (mode === 'con') {
+      const cen = unit(Array.from({ length: D64 }, (_, i) => V.reduce((a, v) => a + v[i], 0) / K8));
+      V = V.map(v => unit(v.map((x, i) => x + .22 * (.6 * cen[i] + .4 * mu[i] - x))));
+    } else {
+      const G = V.map(a => V.map(b => dot(a, b)));
+      V = V.map((v, k) => unit(v.map((x, i) => x - .45 * V.reduce((a, u, j) => a + (j === k ? 0 : G[k][j] * u[i]), 0) / (K8 - 1))));
+    }
+  }
+  return out;
+}
+const TR = { con: traj('con'), sep: traj('sep') };
+let mode = 'con';
+function drawB() {
+  const step = +sB.value, t = step / 20, ink = col('ink'), acc = col('acc'), bg = col('bg'), mut = col('mut'), c1 = col('c1'), line = col('line');
+  let [c, w] = fit($('b1')); let cx = w / 2, R = w * .40;
+  const Lv = R * (1 - ease(clamp(t / .5))), Lh = R * (1 - ease(clamp((t - .5) / .5)));
+  seg(c, cx, cx, 0, Lh, ink, 3.5); seg(c, cx, cx, Math.PI / 2, Lv, ink, 3.5);
+  if (Lv > 24 && Lh > 24) { square(c, cx, cx, 0, 15, ink); label(c, '90°', cx + 30, cx - 30, ink, bg); }
+  if (Lv < 4 && Lh > 4) { c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.arc(cx, cx, 7, 0, 7); c.stroke(); }
+  if (Lh < R * .15) { c.fillStyle = acc; c.beginPath(); c.arc(cx, cx, 3 + 6 * clamp(1 - Lh / (R * .15)), 0, 7); c.fill(); }
+  $('bDim').textContent = Lv > .5 ? '2' : Lh > .5 ? '1' : '0';
+  [c, w] = fit($('b2'));
+  const T = TR[mode], S = T[step], ox = w / 2, oy = w * .58, RR = w * .34;
+  c.setLineDash([5, 6]); c.strokeStyle = mut; c.lineWidth = 1.6; c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox, oy - RR - 14); c.stroke(); c.setLineDash([]);
+  label(c, mode === 'con' ? 'prototype' : 'shared anchor', ox, oy - RR - 26, mut, bg);
+  S.th.forEach((th, k) => ray(c, ox, oy, Math.PI / 2 + (k % 2 ? 1 : -1) * th + (k - 3.5) * .012, RR, c1, 2.4));
+  c.fillStyle = ink; c.beginPath(); c.arc(ox, oy, 4, 0, 7); c.fill();
+  const x0 = w * .14, x1 = w * .92, y0 = w * .96, y1 = w * .72, Y = d => lerp(y0, y1, (d - 1) / 7), X = s => lerp(x0, x1, s / 20);
+  c.strokeStyle = line; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+  c.font = '600 13px Figtree, system-ui, sans-serif'; c.fillStyle = mut; c.textAlign = 'end';
+  c.fillText('8', x0 - 6, y1); c.fillText('1', x0 - 6, y0); c.textAlign = 'start'; c.fillText('effective dimensions', x0 + 6, y1 - 2);
+  c.strokeStyle = c1; c.lineWidth = 2.2; c.beginPath(); T.forEach((p, s) => s ? c.lineTo(X(s), Y(p.deff)) : c.moveTo(X(s), Y(p.deff))); c.stroke();
+  c.fillStyle = acc; c.beginPath(); c.arc(X(step), Y(S.deff), 5, 0, 7); c.fill();
+  $('bStep').textContent = step; $('bDeff').textContent = S.deff.toFixed(S.deff < 1.1 ? 4 : 2); $('bAng').textContent = S.ang.toFixed(1) + '°';
+}
+function setMode(m) { mode = m; $('mCon').setAttribute('aria-pressed', String(m === 'con')); $('mSep').setAttribute('aria-pressed', String(m === 'sep')); drawB(); }
+
+/* ---- C: packing ---- */
+const sC = $('sC'), DS = [3, 10, 20, 50, 100, 500, 1000];
+const TET = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(unit);
+function drawC1(time) {
+  const [c, w] = fit($('c1')), cx = w / 2, R = w * .40, line = col('line'), ink = col('ink');
+  const cs = ['c1', 'c2', 'c3', 'acc'].map(col), yw = time * .35 + .5, pt = .42, H = [];
+  TET.forEach((d, i) => {
+    const x1 = d[0] * Math.cos(yw) + d[2] * Math.sin(yw), z1 = -d[0] * Math.sin(yw) + d[2] * Math.cos(yw);
+    const y = d[1] * Math.cos(pt) - z1 * Math.sin(pt), z = d[1] * Math.sin(pt) + z1 * Math.cos(pt);
+    for (const s of [1, -1]) H.push({ i, X: cx + s * R * x1, Y: cx - s * R * y, z: s * z });
+  });
+  c.strokeStyle = line; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cx, R, 0, 7); c.stroke();
+  H.sort((a, b) => a.z - b.z);
+  for (const h of H) { const f = (h.z + 1) / 2; c.globalAlpha = .3 + .7 * f; c.strokeStyle = cs[h.i]; c.fillStyle = cs[h.i]; c.lineWidth = 2.5 + 1.5 * f; c.beginPath(); c.moveTo(cx, cx); c.lineTo(h.X, h.Y); c.stroke(); c.beginPath(); c.arc(h.X, h.Y, 3.5 + 2 * f, 0, 7); c.fill(); }
+  c.globalAlpha = 1; c.fillStyle = ink; c.beginPath(); c.arc(cx, cx, 4, 0, 7); c.fill();
+}
+function drawC2() {
+  const D = DS[+sC.value], [c, w] = fit($('c2')), acc = col('acc'), c1 = col('c1'), mut = col('mut'), line = col('line');
+  const N = 1441, lo = Math.acos(.15), hi = Math.PI - lo, xs = [], ls = [];
+  for (let i = 0; i < N; i++) { const th = 1e-6 + (Math.PI - 2e-6) * i / (N - 1); xs.push(th); ls.push((D - 2) * Math.log(Math.sin(th))); }
+  const mx = Math.max(...ls), f = ls.map(l => Math.exp(l - mx));
+  let tot = 0, band = 0;
+  for (let i = 1; i < N; i++) { const a = (f[i] + f[i - 1]) / 2 * (xs[i] - xs[i - 1]); tot += a; const ov = Math.min(xs[i], hi) - Math.max(xs[i - 1], lo); if (ov > 0) band += a * ov / (xs[i] - xs[i - 1]); }
+  const x0 = w * .08, x1 = w * .92, yb = w * .80, yt = w * .14, X = th => lerp(x0, x1, th / Math.PI), Y = v => lerp(yb, yt, v);
+  c.fillStyle = acc; c.globalAlpha = .16; c.fillRect(X(lo), yt - 6, X(hi) - X(lo), yb - yt + 6); c.globalAlpha = 1;
+  c.beginPath(); c.moveTo(X(xs[0]), yb); xs.forEach((th, i) => c.lineTo(X(th), Y(f[i]))); c.lineTo(X(Math.PI), yb); c.closePath();
+  c.fillStyle = c1; c.globalAlpha = .18; c.fill(); c.globalAlpha = 1; c.strokeStyle = c1; c.lineWidth = 2.4; c.stroke();
+  c.strokeStyle = line; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, yb); c.lineTo(x1, yb); c.stroke();
+  c.fillStyle = mut; c.font = '600 13px Figtree, system-ui, sans-serif';
+  for (const d of [0, 45, 90, 135, 180]) c.fillText(d + '°', X(d * RAD), yb + 18);
+  c.fillText('angle between two random axes', w / 2, yb + 42);
+  $('cD').textContent = D.toLocaleString('en');
+  const sh = 100 * band / tot; $('cShare').textContent = (sh > 99.9 ? sh.toFixed(2) : sh.toFixed(0)) + '%';
+}
+
+/* ---- D: chunking ---- */
+const sD = $('sD');
+const OTH = [[.52, .46], [.78, .58], [.46, .26], [.86, .30], [.60, .78], [.40, .52]];
+function drawD() {
+  const t = sD.value / 100, ink = col('ink'), acc = col('acc'), bg = col('bg'), mut = col('mut'), line = col('line');
+  let [c, w] = fit($('d1'));
+  const O = [w * .30, w * .66], tt = ease(t);
+  c.globalAlpha = tt; c.strokeStyle = mut; c.fillStyle = mut; c.lineWidth = 2;
+  for (const [x, y, n] of [[w * .94, O[1], 'x'], [O[0], w * .07, 'y'], [w * .07, w * .89, 'z']]) {
+    c.beginPath(); c.moveTo(O[0], O[1]); c.lineTo(x, y); c.stroke(); c.fillText(n, x + (n === 'x' ? -4 : 14), y + (n === 'x' ? 16 : 0));
+  }
+  for (const o of OTH) { c.beginPath(); c.arc(o[0] * w, o[1] * w, 6, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+  const P = [lerp(w / 2, w * .68, tt), lerp(w / 2, w * .36, tt)];
+  c.fillStyle = acc; c.beginPath(); c.arc(P[0], P[1], 9, 0, 7); c.fill();
+  label(c, tt > .5 ? 'one point in a bigger graph' : 'the learned dot', P[0], P[1] - 24, acc, bg);
+  $('dLvl').textContent = tt > .5 ? '2' : '1';
+  [c, w] = fit($('d2'));
+  const CEN = [[.20, .80], [.50, .80], [.80, .80]].map(p => [p[0] * w, p[1] * w]), TOP = [w * .5, w * .24];
+  const OFF = [[-.07, -.04], [.07, -.04], [0, .06]].map(p => [p[0] * w, p[1] * w]);
+  const t1 = ease(clamp(t / .5)), t2 = ease(clamp((t - .5) / .5));
+  c.strokeStyle = line; c.lineWidth = 1.5;
+  CEN.forEach(cc => { OFF.forEach(o => { c.beginPath(); c.moveTo(cc[0], cc[1] - w * .12); c.lineTo(cc[0] + o[0], cc[1] + o[1]); c.stroke(); }); c.beginPath(); c.moveTo(TOP[0], TOP[1]); c.lineTo(cc[0], cc[1] - w * .12); c.stroke(); });
+  CEN.forEach(cc => OFF.forEach(o => {
+    const p = [lerp(cc[0] + o[0], cc[0], t1), lerp(cc[1] + o[1], cc[1] - w * .12, t1)];
+    const q = [lerp(p[0], TOP[0], t2), lerp(p[1], TOP[1], t2)];
+    c.fillStyle = t1 > .98 ? acc : ink; c.beginPath(); c.arc(q[0], q[1], lerp(5, 9, t1) + 5 * t2, 0, 7); c.fill();
+  }));
+  c.fillStyle = mut; c.font = '600 13px Figtree, system-ui, sans-serif';
+  c.fillText('items', w * .5, w * .93); c.fillText('chunks', w * .5, w * .58); c.fillText('one chunk', w * .5, w * .12);
+  $('dUnits').textContent = t1 < .98 ? '9' : t2 < .98 ? '3' : '1';
+}
+
+/* ---- E: rotation ---- */
+const sE = $('sE');
+function drawE() {
+  const t = sE.value / 100, ink = col('ink'), acc = col('acc'), bg = col('bg'), mut = col('mut'), cs = ['c2', 'c3'].map(col);
+  let [c, w] = fit($('e1')); let cx = w / 2, R = w * .38;
+  c.globalAlpha = .45; seg(c, cx, cx, 0, R, cs[0], 2, false); seg(c, cx, cx, Math.PI / 2, R, cs[0], 2, false);
+  seg(c, cx, cx, 50 * RAD, R, cs[1], 2, false); seg(c, cx, cx, 140 * RAD, R, cs[1], 2, false); c.globalAlpha = 1;
+  label(c, 'issue A', cx + R - 10, cx + 18, cs[0], bg); label(c, 'issue B', cx + Math.cos(50 * RAD) * (R + 6), cx - Math.sin(50 * RAD) * (R + 6) - 16, cs[1], bg);
+  const a = 50 * t * RAD; seg(c, cx, cx, a, R * .86, ink, 3.5); seg(c, cx, cx, a + Math.PI / 2, R * .86, ink, 3.5); square(c, cx, cx, a, 15, ink);
+  $('eTurn').textContent = Math.round(50 * t) + '°';
+  [c, w] = fit($('e2')); cx = w / 2; R = w * .38;
+  seg(c, cx, cx, 0, R, ink, 3, false); label(c, 'current input', cx + R - 30, cx + 22, ink, bg);
+  const b = 90 * t * RAD; ray(c, cx, cx, b, R, acc, 3.5);
+  label(c, 'remembered input', cx + Math.cos(b) * R * .55 + (t > .7 ? 64 : 0), cx - Math.sin(b) * R * .55 - 20, acc, bg);
+  if (t > .02) arcLabel(c, cx, cx, R * .3, 0, b, Math.round(90 * t) + '°', mut, bg);
+  $('eOv').textContent = Math.abs(Math.cos(b)).toFixed(2);
+}
+
+sA.addEventListener('input', drawA); sB.addEventListener('input', drawB); sC.addEventListener('input', drawC2);
+sD.addEventListener('input', drawD); sE.addEventListener('input', drawE);
+$('mCon').addEventListener('click', () => setMode('con')); $('mSep').addEventListener('click', () => setMode('sep'));
+const all = () => { drawA(); drawB(); drawC2(); drawD(); drawE(); drawC1(0); };
+const ro = new ResizeObserver(all); ro.observe(document.body);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', all);
+const mo = new MutationObserver(all); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+all();
+if (!reduce) { const loop = t => { drawC1(t / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>
